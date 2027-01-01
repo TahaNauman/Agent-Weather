@@ -24,7 +24,7 @@ print("open-meteo rows:", len(r.json()["hourly"]["time"]))
 r = requests.get(
     "https://api.openweathermap.org/data/2.5/weather",
     params={"lat": LAT, "lon": LON, "units": "metric",
-            "appid": key("OPENWEATHER_API_KEY")},
+            "appid": key("OPEN_WEATHER_API_KEY")},
     timeout=30,
 )
 r.raise_for_status()
