@@ -1,0 +1,59 @@
+{
+  "status": "ok",
+  "data": [
+    {
+      "uid": 11790,
+      "aqi": "-",
+      "time": {
+        "tz": "+05:00",
+        "stime": "2025-03-04 16:00:00",
+        "vtime": 1741086000
+      },
+      "station": {
+        "name": "Karachi US Consulate, Pakistan",
+        "geo": [
+          24.8415,
+          67.0091
+        ],
+        "url": "pakistan/karachi/us-consulate",
+        "country": "PK"
+      }
+    },
+    {
+      "uid": 4066,
+      "aqi": "35",
+      "time": {
+        "tz": "+03:00",
+        "stime": "2026-11-19 12:00:00",
+        "vtime": 1795078800
+      },
+      "station": {
+        "name": "afion karachisar; Afyon, Turkey",
+        "geo": [
+          38.773421,
+          30.52796
+        ],
+        "url": "turkey/ege/afyon",
+        "country": "TR"
+      }
+    },
+    {
+      "uid": 14794,
+      "aqi": "35",
+      "time": {
+        "tz": "+03:00",
+        "stime": "2026-11-19 11:00:00",
+        "vtime": 1795075200
+      },
+      "station": {
+        "name": "afion karachisar; Merkez (Karayollar\u0131), Turkey",
+        "geo": [
+          38.74764263247147,
+          30.55286917790981
+        ],
+        "url": "turkey/afyon/merkez/karayollari",
+        "country": "TR"
+      }
+    }
+  ]
+}
