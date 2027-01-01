@@ -4,7 +4,7 @@ import hopsworks
 import requests
 from common import LAT, LON, key
 
-REQUIRED = ["OPENWEATHER_API_KEY", "HOPSWORKS_API_KEY"]
+REQUIRED = ["OPEN_WEATHER_API_KEY", "HOPSWORKS_API_KEY"]
 
 for name in REQUIRED:
     print(name, "set" if os.getenv(name) else "MISSING")
