@@ -28,6 +28,7 @@ Deadline: 11 Jan 2027.
 6. **OpenWeather omits the `rain` field when dry.** Rule: missing rain = 0.0 (not an imputed gap).
 7. **Wind direction is circular** (359 and 1 degrees are neighbours). Use sin/cos components for features, interpolation and modelling.
 8. **Source disagreement on particulates.** Over 312 hours: PM2.5 means agree (28.4 vs 27.7 ug/m3) but hourly correlation is only 0.40; PM10 differs in level (62.0 vs 36.8) with correlation 0.28. No timestamp offset (best lag no better than lag 0). An earlier 48-hour comparison showed a misleading negative correlation, a small-sample artifact. No ground-truth station exists for Karachi, so both are modelled estimates.
+9. Open-Meteo Historical Forecast API has no rain probability for 2024-12-03 19:00 → 2024-12-06 14:00 UTC (68 h). Exceeds the 24 h imputation limit, so excluded from training for that target. Other variables unaffected
 
 ## 3. Decisions
 
