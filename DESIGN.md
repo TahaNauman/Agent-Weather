@@ -68,6 +68,8 @@ Deadline: 11 Jan 2027.
 | `forecasts` | Forecast ledger: time, metric, forecast, model version |
 | `agent_call_log`, `failure_log`, `drift_log` | As specified in the brief |
 
+Feature groups use stream=True: direct Delta writes from outside the cluster fail, so writes go through the message queue (~2 min per write).
+
 ## 6. Report notes
 
 - Dataset approach: Open-Meteo as primary, as above.
