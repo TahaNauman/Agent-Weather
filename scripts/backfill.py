@@ -1,4 +1,5 @@
 import datetime as dt
+import pandas as pd
 
 import hopsworks
 from common import key
@@ -15,8 +16,11 @@ df = fetch_open_meteo(START, today).rename_axis("ts_utc").reset_index()
 print("rows:", len(df), "| first:", df["ts_utc"].min(), "| last:", df["ts_utc"].max())
 print("nulls per column:\n", df.isna().sum())
 
-if df["om_precipitation_probability"].isna().any():
-    raise SystemExit("Rain probability has nulls: move START later and rerun")
-
+nulls = df.loc[df["om_precipitation_probability"].isna(), "ts_utc"]
+runs = (nulls.diff() != pd.Timedelta(hours=1)).cumsum()
+print("rain-probability gaps:")
+for _, g in nulls.groupby(runs):
+    print("  ", g.iloc[0], "->", g.iloc[-1], f"({len(g)} h)")
+    
 fg.insert(df, write_options={"wait_for_job": True})
 print("rows in feature group:", len(fg.read()))

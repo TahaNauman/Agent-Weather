@@ -42,7 +42,9 @@ def fetch_open_meteo(start, end):
     df = weather.join(air, how="outer")
     cutoff = pd.Timestamp.now(tz="UTC").floor("h")
     df = df[df.index < cutoff]                      # completed hours only
-    return df[~df.index.duplicated(keep="last")].sort_index()
+    df = df[~df.index.duplicated(keep="last")].sort_index()
+    df["om_precipitation_probability"] = df["om_precipitation_probability"].astype("Int64")
+    return df
 
 
 if __name__ == "__main__":
